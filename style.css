@@ -1,0 +1,88 @@
+/* Basic reset and theme */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(135deg, #f9fafb, #eef2ff);
+  color: #0f172a;
+}
+
+.container {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 16px;
+}
+
+.app-title {
+  text-align: center;
+  margin: 0 0 20px 0;
+  font-size: 1.8rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(2, 6, 23, 0.06);
+  padding: 20px;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.label { font-weight: 600; color: #334155; }
+
+.input, .select-tip-preset {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #f8fafc;
+}
+
+.input:focus, .select-tip-preset:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  background: white;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.output-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 10px;
+}
+
+.output-label { color: #475569; }
+.display {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.divider { height: 1px; background: #e5e7eb; margin: 8px 0; }
+
+@media (max-width: 520px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
