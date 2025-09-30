@@ -1,153 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tip Calculator</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="container">
-    <h1 class="app-title">Tip Calculator</h1>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Road Trip Calculator</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="app-header" id="appHeader">
+			<h1>Road Trip Calculator</h1>
+			<p class="tagline">Estimate time, fuel, cost, and emissions for your trip.</p>
+		</header>
 
-    <section class="card inputs" aria-label="Inputs">
-      <div class="field">
-        <label for="input-bill" class="label">Bill</label>
-        <input
-          id="input-bill"
-          class="input input-bill"
-          type="number"
-          inputmode="decimal"
-          min="0"
-          step="0.01"
-          placeholder="0.00"
-          aria-label="Bill amount"
-        />
-      </div>
+		<main class="container">
+			<section class="card form-card">
+				<h2>Trip Inputs</h2>
+				<form id="tripForm" class="form-grid" autocomplete="off">
+					<!-- Units -->
+					<label for="unit" class="field-label">Units</label>
+					<select id="unit" name="unit" class="field-input">
+						<option value="imperial" selected>Miles / Gallons (US)</option>
+						<option value="metric">Kilometers / Liters</option>
+					</select>
 
-      <div class="field field-grid">
-        <div class="col">
-          <label for="input-tip" class="label">Tip %</label>
-          <input
-            id="input-tip"
-            class="input input-tip"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            max="100"
-            step="1"
-            placeholder="15"
-            aria-label="Tip percentage"
-          />
-        </div>
-        <div class="col">
-          <label for="select-tip-preset" class="label">Common tips</label>
-          <select id="select-tip-preset" class="select-tip-preset" aria-label="Choose a common tip percentage">
-            <option value="" selected>Choose…</option>
-            <option value="10">10%</option>
-            <option value="15">15%</option>
-            <option value="18">18%</option>
-            <option value="20">20%</option>
-            <option value="25">25%</option>
-          </select>
-        </div>
-      </div>
+					<!-- Distance -->
+					<label for="distance" class="field-label">Distance (<span id="distanceUnit">mi</span>)</label>
+					<input id="distance" name="distance" class="field-input" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g., 120" />
 
-      <div class="field">
-        <label for="input-people" class="label">Number of people</label>
-        <input
-          id="input-people"
-          class="input input-people"
-          type="number"
-          inputmode="numeric"
-          min="1"
-          step="1"
-          placeholder="1"
-          aria-label="Number of people splitting the bill"
-        />
-      </div>
-    </section>
+					<!-- Speed -->
+					<label for="speed" class="field-label">Average speed (<span id="speedUnit">mph</span>)</label>
+					<input id="speed" name="speed" class="field-input" type="number" inputmode="decimal" min="1" step="0.1" placeholder="e.g., 60" />
 
-    <section class="card outputs" aria-label="Outputs">
-      <div class="output-row">
-        <span class="output-label">Tip:</span>
-        <output id="display-tip" class="display display-tip" aria-live="polite">$0.00</output>
-      </div>
-      <div class="output-row">
-        <span class="output-label">Total:</span>
-        <output id="display-total" class="display display-total" aria-live="polite">$0.00</output>
-      </div>
-      <div class="divider" role="separator" aria-hidden="true"></div>
-      <div class="output-row">
-        <span class="output-label">Per person:</span>
-        <output id="display-per-person" class="display display-per-person" aria-live="polite">$0.00</output>
-      </div>
-      <div class="output-row">
-        <span class="output-label">Tip per person:</span>
-        <output id="display-tip-per-person" class="display display-tip-per-person" aria-live="polite">$0.00</output>
-      </div>
-    </section>
-  </main>
+					<!-- Efficiency -->
+					<label for="efficiency" class="field-label">Vehicle efficiency (<span id="efficiencyUnit">mpg</span>)</label>
+					<input id="efficiency" name="efficiency" class="field-input" type="number" inputmode="decimal" min="1" step="0.1" placeholder="e.g., 30" />
 
-  <script>
-    // Challenge 4: Define variables for each of the elements using querySelector
-    const billInput = document.querySelector('#input-bill');
-    const tipInput = document.querySelector('#input-tip');
-    const peopleInput = document.querySelector('#input-people');
-    const tipPreset = document.querySelector('#select-tip-preset');
+					<!-- Fuel Price -->
+					<label for="fuelPrice" class="field-label">Fuel price (<span id="priceUnit">$/gal</span>)</label>
+					<input id="fuelPrice" name="fuelPrice" class="field-input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g., 3.95" />
+				</form>
+				<p class="hint">Tip: Results update automatically as you type.</p>
+			</section>
 
-    const displayTip = document.querySelector('#display-tip');
-    const displayTotal = document.querySelector('#display-total');
-    const displayPerPerson = document.querySelector('#display-per-person');
-    const displayTipPerPerson = document.querySelector('#display-tip-per-person');
+			<section class="card results-card" aria-live="polite" aria-atomic="true">
+				<h2>Results</h2>
+				<div class="results-grid">
+					<div class="result">
+						<div class="result-label">Travel time</div>
+						<div class="result-value" id="timeResult">—</div>
+					</div>
+					<div class="result">
+						<div class="result-label">Fuel used</div>
+						<div class="result-value" id="fuelUsedResult">—</div>
+					</div>
+					<div class="result">
+						<div class="result-label">Fuel cost</div>
+						<div class="result-value" id="fuelCostResult">—</div>
+					</div>
+					<div class="result">
+						<div class="result-label">CO₂ emitted</div>
+						<div class="result-value" id="emissionsResult">—</div>
+					</div>
+				</div>
+				<p class="note" id="noteText">Enter values to see estimates.</p>
+			</section>
+		</main>
 
-    // Helpers: coerce input strings to numbers safely
-    function toNumber(value, fallback = 0) {
-      const n = parseFloat(value);
-      return Number.isFinite(n) ? n : fallback;
-    }
+		<footer class="app-footer">
+			<small>
+				Calculations are estimates. CO₂ per gallon ≈ 8.887 kg; per liter ≈ 2.349 kg.
+			</small>
+		</footer>
 
-    function toInt(value, fallback = 1) {
-      const n = parseInt(value, 10);
-      return Number.isInteger(n) && n > 0 ? n : fallback;
-    }
+		<script src="script.js"></script>
+	</body>
+	</html>
 
-    // Core calculator: read values, compute, and render
-    function calculateAndRender() {
-      const bill = toNumber(billInput.value, 0);
-      const percent = toNumber(tipInput.value, 0);
-      const people = toInt(peopleInput.value, 1);
-
-      const tip = bill * percent / 100;
-      const total = bill + tip;
-
-      // Guard against divide-by-zero (people >= 1 by validation, but keep safe)
-      const perPerson = people > 0 ? total / people : total;
-      const tipPerPerson = people > 0 ? tip / people : tip;
-
-      // Challenge 6: Display using toFixed to avoid floating point artifacts
-      displayTip.innerHTML = `$${tip.toFixed(2)}`;
-      displayTotal.innerHTML = `$${total.toFixed(2)}`;
-      if (displayPerPerson) displayPerPerson.innerHTML = `$${perPerson.toFixed(2)}`;
-      if (displayTipPerPerson) displayTipPerPerson.innerHTML = `$${tipPerPerson.toFixed(2)}`;
-    }
-
-    // Challenge 5: Add listeners for 'input' and 'change' events
-    [billInput, tipInput, peopleInput].forEach((el) => {
-      el.addEventListener('input', calculateAndRender);
-    });
-
-    if (tipPreset) {
-      tipPreset.addEventListener('change', () => {
-        if (tipPreset.value !== '') {
-          tipInput.value = tipPreset.value;
-        }
-        calculateAndRender();
-      });
-    }
-
-    // Initial render
-    calculateAndRender();
-  </script>
-</body>
-</html>

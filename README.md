@@ -1,31 +1,38 @@
-# Tip Calculator
+Road Trip Calculator
+====================
 
-A simple, accessible tip calculator built with HTML, CSS, and vanilla JavaScript.
+Estimate travel time, fuel usage, fuel cost, and CO₂ emissions for a road trip. Built as a custom calculator project using HTML, CSS (Flexbox), and vanilla JavaScript.
 
-## Features
-- Bill, tip percentage, and number of people inputs
-- Real-time calculation of tip, total, per-person, and tip-per-person
-- Common tip presets (10%, 15%, 18%, 20%, 25%)
-- Responsive layout with Flex/Grid
+Features
+--------
+- Units toggle (Imperial: miles/gal, Metric: km/L)
+- Recalculates instantly on any input change
+- Flexbox layout and responsive design
+- Dynamic header theme based on trip fuel cost
 
-## Run locally
-Option 1: Open directly in a browser
-- Double-click `index.html`
+Inputs
+------
+- Units (select)
+- Distance
+- Average speed
+- Vehicle efficiency
+- Fuel price
 
-Option 2: Serve locally (recommended)
-```bash
-# From the project directory
-python3 -m http.server 5500
-# Then open http://localhost:5500/
-```
+Results
+-------
+- Travel time
+- Fuel used
+- Fuel cost
+- CO₂ emitted (approx.)
 
-## Files
-- `index.html` — main page with markup and inline JS
-- `style.css` — styles
+Run locally
+-----------
+Any static server works. Options:
 
-## Deploy
-- Push to GitHub and enable Pages (if desired) via repository settings.
-- Use the `docs` folder or the root as the Pages source. If using root, no changes needed.
+- VS Code: install the "Live Server" extension and click "Go Live" on `index.html`.
+- Python 3 (built-in on macOS): from this folder run: `python3 -m http.server 5500` and open http://localhost:5500/index.html in your browser.
 
-## License
-MIT
+Notes
+-----
+- Emissions factors used: 8.887 kg CO₂ per US gallon; 2.349 kg CO₂ per liter.
+- Calculations are estimates only.
